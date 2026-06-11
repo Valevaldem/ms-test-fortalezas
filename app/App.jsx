@@ -1,5 +1,5 @@
 "use client";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { C, DOMAINS, SCALE, PER_PAGE, buildQuestions, analyze } from "@/lib/strengths";
 import ProfileView from "./components/ProfileView";
 import AdminDashboard from "./components/AdminDashboard";
@@ -48,6 +48,12 @@ export default function App() {
     }
     setSending(false);
   };
+
+  // Envío automático al llegar a resultados (por si se les olvida picar el botón).
+  useEffect(() => {
+    if (view === "results" && !sent && !sending) send();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [view]);
 
   if (view === "admin") return <AdminDashboard onBack={() => setView("intro")} />;
 
@@ -143,7 +149,7 @@ export default function App() {
           </div>
           {sendErr && <div className="no-print" style={{ color: DOMAINS.inf.color, fontSize: 13, textAlign: "center", marginTop: 10 }}>{sendErr}</div>}
           <p className="no-print" style={{ color: C.faint, fontSize: 11.5, textAlign: "center", marginTop: 14, lineHeight: 1.5 }}>
-            Al enviar, tu resultado le llega a gerencia para el mapa del equipo. Guarda tu copia en PDF con el botón de arriba.
+            Tu resultado se envía solo a gerencia al llegar aquí. Guarda tu copia en PDF con el botón de arriba.
           </p>
         </div>
       )}
